@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Box</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card" aria-labelledby="birthday-title">
+        <p class="eyebrow">birthday box</p>
+        <h1 id="birthday-title">A little world made for your birthday</h1>
+        <p class="lead">
+           I'm really glad I got to know someone as lovely as you ✨ 
+        </p>
+
+        <div class="gift-display">
+          <div class="gift-stage">
+            <label class="gift-toggle" for="open-box">
+              <input id="open-box" class="gift-input" type="checkbox" />
+
+              <div class="gift-scene" aria-hidden="true">
+                <div class="phase-photos">
+                  <img class="phase-photo phase-photo-a" src="Mana/Screenshot%202026-05-28%20180246.png" alt="" aria-hidden="true" decoding="async" loading="eager" />
+                  <img class="phase-photo phase-photo-b" src="Mana/Screenshot%202026-05-28%20180507.png" alt="" aria-hidden="true" decoding="async" loading="eager" />
+                  <img class="phase-photo phase-photo-c" src="Mana/Screenshot%202026-05-28%20180728.png" alt="" aria-hidden="true" decoding="async" loading="eager" />
+                  <img class="phase-photo phase-photo-d" src="Mana/Screenshot%202026-05-28%20180832.png" alt="" aria-hidden="true" decoding="async" loading="eager" />
+                </div>
+
+                <div class="sparkle sparkle-a"></div>
+                <div class="sparkle sparkle-b"></div>
+                <div class="sparkle sparkle-c"></div>
+                <div class="heart heart-a"></div>
+                <div class="heart heart-b"></div>
+
+                <div class="book book-left">
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="book book-right">
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="message-card">
+                  <p class="message-kicker">for someone gentle, warm, and lovely</p>
+                  <p class="message-title">Happy birthday!</p>
+                  <p class="message-body">
+                    ขอให้ปีนี้เป็นปีที่น่ารักกับเธอมากๆเลยน้า อยากให้เธอมีความสุขมากๆ 
+                    ได้เจอแต่สิ่งดีๆ และได้ทำในสิ่งที่ชอบเยอะๆเลยนะ รักเธอมากๆเลยยย 💖
+                  </p>
+                  <p class="message-letter" hidden aria-hidden="true">
+                    ในกล่องใบนี้มีความทรงจำเล็กๆ และความหวังดีทั้งหมดจากฉันถึงเธอ
+                    ปีหน้าและทุกๆ วันขอให้เธอได้พบแต่ความสุข ความสำเร็จ และความอบอุ่นใจ
+                    ขอบคุณที่อยู่เป็นเพื่อนที่ดีของฉันเสมอ รักและคิดถึงเสมอน้า 🥺💗
+                  </p>
+                </div>
+              </div>
+
+              <button class="envelope" type="button" aria-label="Open letter" title="เปิดจดหมาย">
+                <img class="envelope-image" src="lily/เปิดอ่านข้อความ.png" alt="" aria-hidden="true" decoding="async" loading="eager" />
+              </button>
+
+              <div class="gift-box" aria-hidden="true">
+                <!-- decorative image of the box; background will be removed client-side -->
+                <img class="box-image" src="lily/กล่อง.png" alt="" aria-hidden="true" decoding="async" loading="eager" />
+              </div>
+              <!-- restored side flowers: will appear when box is opened -->
+              <img class="flower-side flower-side-left" src="lily/ดาวน์โหลด-removebg-preview.png" alt="" aria-hidden="true" decoding="async" loading="lazy" />
+              <img class="flower-side flower-side-right" src="lily/_-removebg-preview.png" alt="" aria-hidden="true" decoding="async" loading="lazy" />
+            </label>
+
+            <button class="music-player" type="button" aria-label="Play birthday music">
+              <img class="music-image" src="lily/เปิดเพลง-removebg-preview.png" alt="" aria-hidden="true" decoding="async" loading="lazy" />
+            </button>
+
+            <audio class="birthday-audio" preload="auto" src="lily/keshi - UNDERSTAND (Visualizer).mp3"></audio>
+          </div>
+        </div>
+
+        <!-- Bottom detail panels removed per request (option B) -->
+      </section>
+    </main>
+    <!-- Letter modal (อ่านอย่างเดียว) -->
+    <div class="diary-modal" role="dialog" aria-hidden="true">
+      <div class="diary-backdrop"></div>
+      <div class="diary-panel">
+        <div class="diary-header">
+          <strong>จดหมาย</strong>
+          <button class="diary-close" aria-label="Close">✕</button>
+        </div>
+        <div class="diary-heart-wrap" aria-hidden="true">
+          <div class="diary-heart"></div>
+        </div>
+        <div class="diary-content" aria-label="Letter content" tabindex="0"></div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        async function removeBackgroundFromImage(img) {
+          if (!img.complete) await new Promise((res) => (img.onload = res));
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          if (!w || !h) return img.src;
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          let imageData = ctx.getImageData(0, 0, w, h);
+          let data = imageData.data;
+
+          // estimate background color by sampling the image borders
+          let samples = { r: 0, g: 0, b: 0, n: 0 };
+          const step = Math.max(1, Math.floor(Math.min(w, h) / 60));
+          for (let x = 0; x < w; x += step) {
+            // top
+            let idxTop = (0 * w + x) * 4;
+            samples.r += data[idxTop];
+            samples.g += data[idxTop + 1];
+            samples.b += data[idxTop + 2];
+            samples.n++;
+            // bottom
+            let idxBot = ((h - 1) * w + x) * 4;
+            samples.r += data[idxBot];
+            samples.g += data[idxBot + 1];
+            samples.b += data[idxBot + 2];
+            samples.n++;
+          }
+          for (let y = 0; y < h; y += step) {
+            // left
+            let idxL = (y * w + 0) * 4;
+            samples.r += data[idxL];
+            samples.g += data[idxL + 1];
+            samples.b += data[idxL + 2];
+            samples.n++;
+            // right
+            let idxR = (y * w + (w - 1)) * 4;
+            samples.r += data[idxR];
+            samples.g += data[idxR + 1];
+            samples.b += data[idxR + 2];
+            samples.n++;
+          }
+
+          const avgR = samples.r / samples.n;
+          const avgG = samples.g / samples.n;
+          const avgB = samples.b / samples.n;
+
+          function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            if (max === min) { h = s = 0; }
+            else {
+              const d = max - min;
+              s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+              switch (max) {
+                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                case g: h = (b - r) / d + 2; break;
+                case b: h = (r - g) / d + 4; break;
+              }
+              h /= 6;
+            }
+            return [h, s, l];
+          }
+
+          // threshold values
+          const colorDistThreshold = 56; // euclidean distance in RGB
+          const lightnessThreshold = 0.92;
+          const lowSatThreshold = 0.22;
+
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+
+            const dr = r - avgR;
+            const dg = g - avgG;
+            const db = b - avgB;
+            const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+
+            const [_h, s, l] = rgbToHsl(r, g, b);
+
+            // remove pixel when it's very close to the border color (likely background)
+            // or when it's very light and low-saturation (pale/pastel background)
+            if (dist < colorDistThreshold || (l > lightnessThreshold && s < lowSatThreshold)) {
+              data[i + 3] = 0;
+            }
+          }
+
+          // Feather edges: simple box blur on alpha to smooth hard cut
+          const radius = 3;
+          const w4 = w * 4;
+          const alphaBuf = new Float32Array(w * h);
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              alphaBuf[y * w + x] = data[(y * w + x) * 4 + 3] / 255;
+            }
+          }
+
+          const outAlpha = new Float32Array(w * h);
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              let sum = 0, count = 0;
+              const x0 = Math.max(0, x - radius);
+              const x1 = Math.min(w - 1, x + radius);
+              const y0 = Math.max(0, y - radius);
+              const y1 = Math.min(h - 1, y + radius);
+              for (let yy = y0; yy <= y1; yy++) {
+                for (let xx = x0; xx <= x1; xx++) {
+                  sum += alphaBuf[yy * w + xx];
+                  count++;
+                }
+              }
+              outAlpha[y * w + x] = sum / count;
+            }
+          }
+
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const a = Math.round(outAlpha[y * w + x] * 255);
+              data[(y * w + x) * 4 + 3] = a;
+            }
+          }
+
+          ctx.putImageData(imageData, 0, 0);
+          return canvas.toDataURL("image/png");
+        }
+
+        let _cutoutList = null;
+        async function loadCutoutList() {
+          if (_cutoutList) return _cutoutList;
+          try {
+            const res = await fetch('lily-cutout/list.json');
+            _cutoutList = await res.json();
+          } catch (e) {
+            _cutoutList = [];
+          }
+          return _cutoutList;
+        }
+
+        async function preferCutout(img) {
+          const parts = img.src.split('/');
+          const filename = parts[parts.length - 1];
+          const base = filename.replace(/\.[^.]+$/, '');
+
+          const list = await loadCutoutList();
+          // try exact base match first
+          const exact = list.find(f => f.replace(/\.[^.]+$/, '') === base);
+          if (exact) {
+            img.src = `lily-cutout/${exact}`;
+            return true;
+          }
+
+          // otherwise find visually closest cutout by comparing small thumbnails
+          if (!list.length) return false;
+
+          function loadImage(src) {
+            return new Promise((res, rej) => {
+              const im = new Image();
+              im.crossOrigin = 'anonymous';
+              im.onload = () => res(im);
+              im.onerror = rej;
+              im.src = src;
+            });
+          }
+
+          try {
+            const srcImg = await loadImage(img.src);
+            const targetSize = 64;
+            const canvasA = document.createElement('canvas');
+            canvasA.width = targetSize; canvasA.height = targetSize;
+            const ctxA = canvasA.getContext('2d');
+            ctxA.drawImage(srcImg, 0, 0, targetSize, targetSize);
+            const dataA = ctxA.getImageData(0,0,targetSize,targetSize).data;
+
+            let best = null;
+            let bestScore = Infinity;
+            for (const fname of list) {
+              try {
+                const cut = await loadImage(`lily-cutout/${fname}`);
+                const canvasB = document.createElement('canvas');
+                canvasB.width = targetSize; canvasB.height = targetSize;
+                const ctxB = canvasB.getContext('2d');
+                ctxB.drawImage(cut, 0, 0, targetSize, targetSize);
+                const dataB = ctxB.getImageData(0,0,targetSize,targetSize).data;
+                // compute mean squared error on luminance
+                let s = 0;
+                for (let i = 0; i < dataA.length; i += 4) {
+                  const lumA = 0.299*dataA[i] + 0.587*dataA[i+1] + 0.114*dataA[i+2];
+                  const lumB = 0.299*dataB[i] + 0.587*dataB[i+1] + 0.114*dataB[i+2];
+                  const d = lumA - lumB;
+                  s += d*d;
+                }
+                const mse = s / (targetSize*targetSize);
+                if (mse < bestScore) {
+                  bestScore = mse;
+                  best = fname;
+                }
+              } catch (e) {
+                // ignore load errors
+              }
+            }
+
+            // threshold: pick if reasonably similar
+            if (best && bestScore < 1800) {
+              img.src = `lily-cutout/${best}`;
+              return true;
+            }
+          } catch (e) {
+            return false;
+          }
+
+          return false;
+        }
+
+        async function processFlowers() {
+          const imgs = Array.from(document.querySelectorAll(".flower-side, .box-image, .music-image, .envelope-image"));
+          for (let i = 0; i < imgs.length; i++) {
+            const img = imgs[i];
+            try {
+              // prefer pre-cutout images when available
+              const usedCutout = await preferCutout(img).catch(() => false);
+              if (usedCutout) {
+                // if the cutout file has no alpha channel, re-process to remove background
+                const hasAlpha = await imageHasAlpha(img).catch(() => false);
+                if (hasAlpha) {
+                  img.style.imageRendering = "auto";
+                  continue;
+                }
+                // otherwise fall through to process and create a transparent PNG
+              }
+              const png = await removeBackgroundFromImage(img);
+              img.src = png;
+              img.style.imageRendering = "auto";
+            } catch (err) {
+              console.error("Background removal failed for", img.src, err);
+            }
+
+            // Yield between images so intro animations stay responsive.
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+          }
+        }
+
+        async function imageHasAlpha(img) {
+          if (!img.complete) await new Promise((res) => (img.onload = res));
+          const testSize = 32;
+          const canvas = document.createElement('canvas');
+          canvas.width = testSize; canvas.height = testSize;
+          const ctx = canvas.getContext('2d');
+          // draw scaled image
+          ctx.drawImage(img, 0, 0, testSize, testSize);
+          try {
+            const data = ctx.getImageData(0,0,testSize,testSize).data;
+            for (let i = 3; i < data.length; i += 4) {
+              if (data[i] < 255) return true;
+            }
+            return false;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function scheduleProcessFlowers() {
+          const run = () => processFlowers().catch((err) => {
+            console.error("Flower processing failed", err);
+          });
+
+          if ("requestIdleCallback" in window) {
+            requestIdleCallback(run, { timeout: 1200 });
+          } else {
+            setTimeout(run, 0);
+          }
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", scheduleProcessFlowers);
+        } else {
+          scheduleProcessFlowers();
+        }
+
+        // Add a class so CSS can run a one-time page intro animation
+        function triggerIntro() {
+          // small timeout so images/styles can settle
+          setTimeout(() => {
+            document.body.classList.add("page-loaded");
+          }, 80);
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", triggerIntro);
+        } else {
+          triggerIntro();
+        }
+
+        
+
+        const musicAudio = document.querySelector(".birthday-audio");
+        let musicPlaying = false;
+
+        if (musicAudio) {
+          musicAudio.volume = 0.55; // moderate volume: not too loud, not too soft
+        }
+
+        async function startMusic() {
+          if (!musicAudio) return;
+          try {
+            musicAudio.currentTime = 0;
+            await musicAudio.play();
+            musicPlaying = true;
+          } catch (err) {
+            console.error("Audio playback failed", err);
+          }
+        }
+
+        function stopMusic() {
+          if (!musicAudio) return;
+          musicAudio.pause();
+          musicAudio.currentTime = 0;
+          musicPlaying = false;
+        }
+
+        const musicButton = document.querySelector(".music-player");
+        const openBox = document.querySelector("#open-box");
+        if (musicButton) {
+          musicButton.addEventListener("click", () => {
+            if (musicPlaying) {
+              stopMusic();
+              musicButton.classList.remove("is-playing");
+            } else {
+              startMusic();
+              musicButton.classList.add("is-playing");
+            }
+          });
+
+          if (musicAudio) {
+            musicAudio.addEventListener("ended", () => {
+              musicButton.classList.remove("is-playing");
+              musicPlaying = false;
+            });
+          }
+        }
+
+        if (openBox) {
+          openBox.addEventListener("change", () => {
+            if (openBox.checked) {
+              if (musicButton) musicButton.classList.add("is-playing");
+              startMusic();
+              // show envelope is CSS-driven; spawn floating hearts
+              spawnHearts();
+              // one-time burst of hearts from the flower decorations shortly after open
+              setTimeout(() => spawnHeartBurst(), 640);
+              document.body.classList.add('box-opened');
+            } else {
+              if (musicButton) musicButton.classList.remove("is-playing");
+              stopMusic();
+              document.body.classList.remove('box-opened');
+            }
+          });
+        }
+        function spawnHearts() {
+          const colors = ['#ffd1e2','#ffb3d1','#ffd6e8','#ffd9b3'];
+          const container = document.createElement('div');
+          container.className = 'heart-container';
+          const stage = document.querySelector('.gift-stage') || document.body;
+          stage.appendChild(container);
+
+          // fewer pieces and shorter duration for smoother playback
+          const pieces = 10;
+          for (let i = 0; i < pieces; i++) {
+            const el = document.createElement('div');
+            el.className = 'heart-piece';
+            el.style.background = colors[Math.floor(Math.random()*colors.length)];
+            el.style.left = (35 + Math.random()*30) + '%';
+            el.style.top = (20 + Math.random()*10) + '%';
+            el.style.opacity = 0.95;
+            el.style.animationDuration = (700 + Math.random()*400) + 'ms';
+            el.style.transform = `rotate(45deg)`;
+            container.appendChild(el);
+          }
+
+          setTimeout(() => container.remove(), 1200);
+        }
+
+        function spawnHeartBurst() {
+          const stage = document.querySelector('.gift-stage') || document.body;
+          const container = document.createElement('div');
+          container.className = 'heart-container';
+          container.style.pointerEvents = 'none';
+          stage.appendChild(container);
+
+          const flowers = Array.from(document.querySelectorAll('.flower-side-left, .flower-side-right'));
+          if (!flowers.length) {
+            setTimeout(()=> container.remove(), 1000);
+            return;
+          }
+
+          const piecesPerFlower = 8;
+          for (const flower of flowers) {
+            const rect = flower.getBoundingClientRect();
+            const stageRect = stage.getBoundingClientRect();
+            const startX = rect.left + rect.width/2 - stageRect.left;
+            const startY = rect.top + rect.height/2 - stageRect.top;
+
+            for (let i=0;i<piecesPerFlower;i++) {
+              const el = document.createElement('div');
+              el.className = 'heart-burst-piece';
+              el.style.left = (startX - 6) + 'px';
+              el.style.top = (startY - 6) + 'px';
+              el.style.opacity = '1';
+              el.style.transform = 'translate3d(0px,0px,0) rotate(45deg) scale(0.82)';
+
+              // per-piece duration & slight delay for natural feel (shorter)
+              const duration = 700 + Math.random()*300;
+              el.style.transition = `transform ${duration}ms cubic-bezier(0.22,0.9,0.28,1), opacity ${duration}ms ease`;
+
+              // random radial direction
+              const angle = Math.random() * Math.PI * 2;
+              const dist = 90 + Math.random()*120;
+              const dx = Math.cos(angle) * dist + (Math.random()*24-12);
+              const dy = Math.sin(angle) * dist - (20 + Math.random()*40);
+              const delay = Math.random()*80;
+
+              container.appendChild(el);
+
+              // apply transform on next frame for smooth GPU-accelerated transition
+              requestAnimationFrame(() => {
+                setTimeout(() => {
+                  el.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(45deg) scale(1)`;
+                  el.style.opacity = '0';
+                }, delay);
+              });
+
+              // cleanup after animation completes
+              setTimeout(() => el.remove(), duration + delay + 120);
+            }
+          }
+
+          setTimeout(()=> container.remove(), 1400);
+        }
+        // envelope click -> open read-only letter modal (loads message text)
+        const envelopeBtn = document.querySelector('.envelope');
+        const diaryModal = document.querySelector('.diary-modal');
+        const diaryContent = document.querySelector('.diary-content');
+        const letterContent = document.querySelector('.message-letter');
+        if (envelopeBtn && diaryModal && diaryContent && letterContent) {
+          envelopeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            // prepare letter text for accessibility if user wants it later
+            diaryContent.textContent = letterContent.textContent.trim();
+            // instead of opening the modal, show a polaroid heart wall animation
+            showPolaroidWall();
+          });
+          document.querySelector('.diary-close').addEventListener('click', () => {
+            diaryModal.setAttribute('aria-hidden', 'true');
+          });
+        }
+
+        // --- Polaroid heart wall (from Mana folder) ---
+        // Updated to include all files present in the local Mana/ folder
+        const manaPhotos = [
+          '0034CADB-D8BD-4748-88A3-A9A39F026F11.jpg',
+          '351ED894-186D-4953-ADDB-FB20E4D073BE.jpg',
+          '3BA51E24-3630-4043-A829-6EFEED587805.jpg',
+          '7BBFB8A6-33D4-4A12-8C9E-E8BF7377DFCB.jpg',
+          '9864071A-6325-4EA8-93E4-E06035D323DF.jpg',
+          'AA080336-9081-4D66-AB72-4B2066A292CD.jpg',
+          'DAAA0621-C6AE-478E-8A60-5B4500C818E1.jpg',
+          'IMG_9019.PNG',
+          'IMG_9022.PNG',
+          'IMG_9023.PNG',
+          'IMG_9024.PNG',
+          'IMG_9038.PNG',
+          'IMG_9039.PNG',
+          'IMG_9055.PNG',
+          'IMG_9060.PNG',
+          'IMG_9071.JPG',
+          'IMG_9107.PNG',
+          'IMG_9121.JPG',
+          'IMG_9129.PNG',
+          'IMG_9176.PNG',
+          'IMG_9183.PNG',
+          'IMG_9184.PNG',
+          'IMG_9222.PNG',
+          'IMG_9223.PNG',
+          'IMG_9229.PNG',
+          'IMG_9230.PNG',
+          'IMG_9231.PNG',
+          'IMG_9232.PNG',
+          'IMG_9233.PNG',
+          'IMG_9234.PNG',
+          'IMG_9235.PNG',
+          'Screenshot 2026-05-28 180246.png',
+          'Screenshot 2026-05-28 180507.png',
+          'Screenshot 2026-05-28 180728.png',
+          'Screenshot 2026-05-28 180832.png'
+        ];
+
+        function toSafePath(fileName) {
+          return 'Mana/' + encodeURIComponent(fileName).replace(/%2F/g, '/');
+        }
+
+        function showPolaroidWall() {
+          if (document.querySelector('.polaroid-wall')) return;
+
+          const heartRows = [
+            { count: 4, splitAfter: 2 },
+            { count: 8, splitAfter: 4 },
+            { count: 9 },
+            { count: 7 },
+            { count: 5 },
+            { count: 3 },
+            { count: 1 }
+          ];
+
+          const images = manaPhotos.map(toSafePath);
+          const wall = document.createElement('div');
+          wall.className = 'polaroid-wall';
+
+          const closeBtn = document.createElement('button');
+          closeBtn.className = 'polaroid-close';
+          closeBtn.type = 'button';
+          closeBtn.setAttribute('aria-label', 'ปิด');
+          closeBtn.textContent = '✕';
+          closeBtn.addEventListener('click', () => wall.remove());
+          wall.appendChild(closeBtn);
+
+          const grid = document.createElement('div');
+          grid.className = 'polaroid-grid';
+          wall.appendChild(grid);
+
+          let index = 0;
+          heartRows.forEach((rowConfig, rowIdx) => {
+            const row = document.createElement('div');
+            row.className = 'polaroid-row';
+
+            for (let i = 0; i < rowConfig.count; i++) {
+              if (rowConfig.splitAfter && i === rowConfig.splitAfter) {
+                const gap = document.createElement('span');
+                gap.className = 'polaroid-gap';
+                row.appendChild(gap);
+              }
+
+              const card = document.createElement('div');
+              card.className = 'polaroid';
+
+              const img = document.createElement('img');
+              img.className = 'polaroid-img';
+              img.alt = '';
+              img.decoding = 'async';
+              img.loading = 'lazy';
+              const imgIndex = index % images.length;
+              img.src = images[imgIndex];
+              img.addEventListener('click', (e) => { e.stopPropagation(); openPolaroidModal(imgIndex, images); });
+              card.appendChild(img);
+
+              const foot = document.createElement('div');
+              foot.className = 'polaroid-foot';
+              card.appendChild(foot);
+
+              const rot = Math.max(-7, Math.min(7, (Math.random() * 10 - 5)));
+              card.style.setProperty('--polaroid-rot', `${rot}deg`);
+              card.style.transitionDelay = `${index * 28}ms`;
+
+              row.appendChild(card);
+              index++;
+            }
+
+            row.style.transitionDelay = `${rowIdx * 40}ms`;
+            grid.appendChild(row);
+          });
+
+          wall.addEventListener('click', (ev) => {
+            if (ev.target === wall) wall.remove();
+          });
+
+          document.body.appendChild(wall);
+          requestAnimationFrame(() => {
+            wall.classList.add('show');
+            wall.querySelectorAll('.polaroid').forEach((el) => el.classList.add('pop-in'));
+          });
+        }
+
+        // --- Modal preview JS (open/close/navigate with zoom transition) ---
+        let _modal = null;
+        let _modalImages = [];
+        let _modalIndex = 0;
+
+        function createModal() {
+          if (_modal) return _modal;
+          const overlay = document.createElement('div');
+          overlay.className = 'polaroid-modal-overlay';
+
+          const img = document.createElement('img');
+          img.className = 'polaroid-modal-img';
+          overlay.appendChild(img);
+
+          const closeBtn = document.createElement('button');
+          closeBtn.className = 'polaroid-modal-close';
+          closeBtn.textContent = '✕';
+          overlay.appendChild(closeBtn);
+
+          const prev = document.createElement('button');
+          prev.className = 'polaroid-modal-prev';
+          prev.textContent = '‹';
+          overlay.appendChild(prev);
+
+          const next = document.createElement('button');
+          next.className = 'polaroid-modal-next';
+          next.textContent = '›';
+          overlay.appendChild(next);
+
+          overlay.addEventListener('click', (ev) => { if (ev.target === overlay) closeModal(); });
+          closeBtn.addEventListener('click', closeModal);
+          prev.addEventListener('click', (e) => { e.stopPropagation(); showAt(_modalIndex - 1); });
+          next.addEventListener('click', (e) => { e.stopPropagation(); showAt(_modalIndex + 1); });
+
+          function keyHandler(e) {
+            if (e.key === 'Escape') closeModal();
+            else if (e.key === 'ArrowLeft') showAt(_modalIndex - 1);
+            else if (e.key === 'ArrowRight') showAt(_modalIndex + 1);
+          }
+
+          overlay._attach = () => document.addEventListener('keydown', keyHandler);
+          overlay._detach = () => document.removeEventListener('keydown', keyHandler);
+
+          _modal = overlay;
+          return overlay;
+        }
+
+        function openPolaroidModal(idx, images) {
+          _modalImages = images.slice();
+          _modalIndex = ((idx % _modalImages.length) + _modalImages.length) % _modalImages.length;
+          const overlay = createModal();
+          showAt(_modalIndex);
+          if (!document.body.contains(overlay)) {
+            document.body.appendChild(overlay);
+            // allow CSS transition
+            requestAnimationFrame(() => overlay.classList.add('show'));
+            overlay._attach && overlay._attach();
+          }
+        }
+
+        function closeModal() {
+          if (!_modal) return;
+          _modal.classList.remove('show');
+          _modal._detach && _modal._detach();
+          // remove after transition finishes
+          setTimeout(() => { if (_modal && _modal.parentNode) _modal.parentNode.removeChild(_modal); }, 320);
+        }
+
+        function showAt(idx) {
+          if (!_modal || !_modalImages.length) return;
+          _modalIndex = ((idx % _modalImages.length) + _modalImages.length) % _modalImages.length;
+          const imgEl = _modal.querySelector('.polaroid-modal-img');
+          if (imgEl) imgEl.src = _modalImages[_modalIndex];
+        }
+
+      })();
+    </script>
+  </body>
+</html>
